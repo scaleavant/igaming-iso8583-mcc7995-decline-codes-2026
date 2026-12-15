@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this MCC 7995 ISO 8583 decline code dataset, please cite it as below."
+title: "iGaming ISO 8583 & MCC 7995 Decline Codes and Mastercard MAC Dataset (2026)"
+version: "2026.12"
+date-released: "2026-12-15"
+authors:
+  - name: "ScaleAvant Research"
+    orcid: "https://orcid.org/0009-0002-1750-3723"
+url: "https://igamingdeclinecodes.com/cascading/mcc-7995-retry-limits/"
+repository-code: "https://github.com/scaleavant/igaming-iso8583-mcc7995-decline-codes-2026"
+license: CC-BY-4.0
