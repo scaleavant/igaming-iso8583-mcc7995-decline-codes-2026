@@ -1,0 +1,2755 @@
+{
+  "version": "2026-10-23",
+  "count": 113,
+  "codes": [
+    {
+      "code": "00",
+      "meaning": "Approved or completed successfully",
+      "class": "approved",
+      "visa_category": null,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "n/a (approved)",
+      "mastercard_note": "",
+      "cascade_allowed": "n/a",
+      "cascade_note": "",
+      "gambling_note": "",
+      "action_en": "Credit the deposit.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "01",
+      "meaning": "Refer to card issuer",
+      "class": "soft",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "meaning": "Refer to card issuer, special condition",
+      "class": "soft",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "meaning": "Invalid merchant (card not valid at this merchant/MCC)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "Invalid merchant: card or product not valid at this MCC; issuers use it for gambling restrictions. Do not reattempt at the same MCC; offer an APM.",
+      "action_en": "Invalid merchant: card or product not valid at this MCC; issuers use it for gambling restrictions. Do not reattempt at the same MCC; offer an APM.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "meaning": "Pick up card (no fraud)",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "meaning": "Do not honour (generic decline)",
+      "class": "soft",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "Generic; in gambling often an issuer risk or MCC policy. One controlled alternative route at most, then offer an APM.",
+      "action_en": "Generic; in gambling often an issuer risk or MCC policy. One controlled alternative route at most, then offer an APM.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "meaning": "Error",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "meaning": "Pick up card, special condition (fraud account)",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "meaning": "Honour with identification",
+      "class": "approved",
+      "visa_category": null,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "n/a (approved)",
+      "mastercard_note": "",
+      "cascade_allowed": "n/a",
+      "cascade_note": "",
+      "gambling_note": "",
+      "action_en": "Credit the deposit.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "meaning": "Request in progress",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "meaning": "Approved for partial amount",
+      "class": "approved",
+      "visa_category": null,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "n/a (approved)",
+      "mastercard_note": "",
+      "cascade_allowed": "n/a",
+      "cascade_note": "",
+      "gambling_note": "",
+      "action_en": "Credit the deposit.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "meaning": "Approved (VIP)",
+      "class": "approved",
+      "visa_category": null,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "n/a (approved)",
+      "mastercard_note": "",
+      "cascade_allowed": "n/a",
+      "cascade_note": "",
+      "gambling_note": "",
+      "action_en": "Credit the deposit.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "meaning": "Invalid transaction",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "meaning": "Invalid amount",
+      "class": "soft",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "meaning": "Invalid card number (no such number)",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "meaning": "No such issuer",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "meaning": "Approved, update track 3",
+      "class": "approved",
+      "visa_category": null,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "n/a (approved)",
+      "mastercard_note": "",
+      "cascade_allowed": "n/a",
+      "cascade_note": "",
+      "gambling_note": "",
+      "action_en": "Credit the deposit.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "meaning": "Customer cancellation",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "meaning": "Customer dispute",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "meaning": "Re-enter transaction",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "meaning": "Invalid response",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "21",
+      "meaning": "No action taken",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "22",
+      "meaning": "Suspected malfunction",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "23",
+      "meaning": "Unacceptable transaction fee",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "24",
+      "meaning": "File update not supported by receiver",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "25",
+      "meaning": "Unable to locate record on file",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "26",
+      "meaning": "Duplicate file update record",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "27",
+      "meaning": "File update field edit error",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "28",
+      "meaning": "File update file locked out",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "29",
+      "meaning": "File update not successful, contact acquirer",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "30",
+      "meaning": "Format error",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "31",
+      "meaning": "Bank not supported by switch",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "32",
+      "meaning": "Completed partially",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "33",
+      "meaning": "Expired card, pick up",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "34",
+      "meaning": "Suspected fraud, pick up",
+      "class": "fraud/security",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Do not reveal the fraud reason; ask the player to contact their bank and offer another method; review for fraud.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "35",
+      "meaning": "Card acceptor contact acquirer, pick up",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "36",
+      "meaning": "Restricted card, pick up",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "37",
+      "meaning": "Card acceptor call acquirer security, pick up",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "38",
+      "meaning": "Allowable PIN tries exceeded, pick up",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "39",
+      "meaning": "No credit account",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "40",
+      "meaning": "Requested function not supported",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "41",
+      "meaning": "Lost card, pick up",
+      "class": "fraud/security",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "42",
+      "meaning": "No universal account",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "43",
+      "meaning": "Stolen card, pick up",
+      "class": "fraud/security",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "44",
+      "meaning": "No investment account",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "45",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "46",
+      "meaning": "Closed account",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "47",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "48",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "49",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "50",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "51",
+      "meaning": "Not sufficient funds",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "Mastercard may return MAC 24-30 (retry after 1 h / 24 h / 2 / 4 / 6 / 8 / 10 days). Retries following that timing are the intended use; they still count toward Mastercard excessive authorization attempts.",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "Insufficient funds; Mastercard may add MAC 24-30 with retry timing. Avoid auto-retry loops on deposits; responsible-gambling rules may apply.",
+      "action_en": "Insufficient funds; Mastercard may add MAC 24-30 with retry timing. Avoid auto-retry loops on deposits; responsible-gambling rules may apply.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "52",
+      "meaning": "No checking account",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "53",
+      "meaning": "No savings account",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "54",
+      "meaning": "Expired card or expiration date missing",
+      "class": "soft",
+      "visa_category": 3,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "only after revalidating data (expiry/CVV2/PIN/authentication); counts toward 20 reattempts in 30 days",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "Fix the data first (player re-enters expiry/CVV2 or completes 3-D Secure); cascading unchanged data will fail again.",
+      "gambling_note": "",
+      "action_en": "Ask the player to check and re-enter card details or complete authentication, then resubmit once.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "55",
+      "meaning": "Incorrect PIN or PIN missing",
+      "class": "soft",
+      "visa_category": 3,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "only after revalidating data (expiry/CVV2/PIN/authentication); counts toward 20 reattempts in 30 days",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "Fix the data first (player re-enters expiry/CVV2 or completes 3-D Secure); cascading unchanged data will fail again.",
+      "gambling_note": "",
+      "action_en": "Ask the player to check and re-enter card details or complete authentication, then resubmit once.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "56",
+      "meaning": "No card record",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "57",
+      "meaning": "Transaction not permitted to cardholder",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "Most common issuer 'gambling block' outcome on MCC 7995 (BIN-level restriction). Visa Category 1: do not retry or cascade the same card; offer an APM.",
+      "action_en": "Most common issuer 'gambling block' outcome on MCC 7995 (BIN-level restriction). Visa Category 1: do not retry or cascade the same card; offer an APM.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "58",
+      "meaning": "Transaction not permitted to terminal/acquirer",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "59",
+      "meaning": "Suspected fraud",
+      "class": "fraud/security",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "Issuer fraud rule; do not reattempt until the cardholder confirms with the bank (Visa Category 2, but in practice a stop).",
+      "action_en": "Issuer fraud rule; do not reattempt until the cardholder confirms with the bank (Visa Category 2, but in practice a stop).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "60",
+      "meaning": "Card acceptor contact acquirer",
+      "class": "soft",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "61",
+      "meaning": "Exceeds approval/withdrawal amount limit",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "Daily amount limit, often hit on larger deposits; suggest a smaller amount or try next day.",
+      "action_en": "Daily amount limit, often hit on larger deposits; suggest a smaller amount or try next day.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "62",
+      "meaning": "Restricted card (e.g. invalid in region or country)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "Card restricted in region/country; also seen when a card is used cross-border for gambling (e.g. Norwegian-issued Visa cards abroad, Visa rule 4.1.1.9). Do not alter country data.",
+      "action_en": "Card restricted in region/country; also seen when a card is used cross-border for gambling (e.g. Norwegian-issued Visa cards abroad, Visa rule 4.1.1.9). Do not alter country data.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "63",
+      "meaning": "Security violation",
+      "class": "fraud/security",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Do not reveal the fraud reason; ask the player to contact their bank and offer another method; review for fraud.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "64",
+      "meaning": "Original amount incorrect",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "65",
+      "meaning": "Exceeds withdrawal frequency limit (Mastercard in EEA/UK: additional authentication / SCA required)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "In EEA/UK Mastercard uses 65 as an SCA soft decline: resubmit with 3-D Secure, not a blind retry.",
+      "action_en": "In EEA/UK Mastercard uses 65 as an SCA soft decline: resubmit with 3-D Secure, not a blind retry.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "66",
+      "meaning": "Card acceptor call acquirer security",
+      "class": "soft",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "67",
+      "meaning": "Hard capture, pick up card at ATM",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "68",
+      "meaning": "Response received too late",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "69",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "70",
+      "meaning": "Reserved for ISO use (Visa CEMEA/Europe: PIN data required)",
+      "class": "soft",
+      "visa_category": 3,
+      "visa_category_scope": "Category 3 only in CEMEA and Europe regions",
+      "retry_allowed_visa": "only after revalidating data (expiry/CVV2/PIN/authentication); counts toward 20 reattempts in 30 days",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "Fix the data first (player re-enters expiry/CVV2 or completes 3-D Secure); cascading unchanged data will fail again.",
+      "gambling_note": "",
+      "action_en": "Ask the player to check and re-enter card details or complete authentication, then resubmit once.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "71",
+      "meaning": "Reserved for ISO use (PIN not changed)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "72",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "73",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "74",
+      "meaning": "Reserved for ISO use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "75",
+      "meaning": "Allowable number of PIN tries exceeded",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "76",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "77",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "78",
+      "meaning": "Blocked, first used or special condition (card not activated / temporarily blocked) [Visa]",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "79",
+      "meaning": "Reserved for private use; Mastercard: life-cycle decline (e.g. expired, invalid card number), read with MAC",
+      "class": "soft",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "Mastercard uses 79/82/83 as consolidated life-cycle/policy/fraud declines; act on the accompanying MAC (01 = update details, 03 = never retry).",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "80",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "81",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "82",
+      "meaning": "Visa: negative CAM/dCVV/iCVV/CVV results; Mastercard: policy decline, read with MAC",
+      "class": "soft",
+      "visa_category": 3,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "only after revalidating data (expiry/CVV2/PIN/authentication); counts toward 20 reattempts in 30 days",
+      "mastercard_note": "Mastercard uses 79/82/83 as consolidated life-cycle/policy/fraud declines; act on the accompanying MAC (01 = update details, 03 = never retry).",
+      "cascade_allowed": "conditional",
+      "cascade_note": "Fix the data first (player re-enters expiry/CVV2 or completes 3-D Secure); cascading unchanged data will fail again.",
+      "gambling_note": "",
+      "action_en": "Ask the player to check and re-enter card details or complete authentication, then resubmit once.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "83",
+      "meaning": "Mastercard: fraud/security decline (e.g. lost/stolen); Visa: Fraud/Security (Visa use only, from 25 Jul 2026)",
+      "class": "fraud/security",
+      "visa_category": 2,
+      "visa_category_scope": "Visa Category 2 effective 25 Jul 2026",
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Do not reveal the fraud reason; ask the player to contact their bank and offer another method; review for fraud.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "84",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "85",
+      "meaning": "No reason to decline (account verification / zero-amount)",
+      "class": "approved",
+      "visa_category": null,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "n/a (approved)",
+      "mastercard_note": "",
+      "cascade_allowed": "n/a",
+      "cascade_note": "",
+      "gambling_note": "",
+      "action_en": "Credit the deposit.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "86",
+      "meaning": "Cannot verify PIN",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "87",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "88",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "89",
+      "meaning": "Reserved for private use (network-specific)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "90",
+      "meaning": "Cutoff in process (switch ending a day's business)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "91",
+      "meaning": "Issuer or switch inoperative",
+      "class": "technical",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "92",
+      "meaning": "Financial institution or intermediate network not found for routing",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "93",
+      "meaning": "Transaction cannot be completed, violation of law",
+      "class": "hard",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "Violation of law: regulatory restriction such as national gambling payment blocking. Do not retry; the player's bank will not approve.",
+      "action_en": "Violation of law: regulatory restriction such as national gambling payment blocking. Do not retry; the player's bank will not approve.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "94",
+      "meaning": "Duplicate transmission",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "95",
+      "meaning": "Reconcile error",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "96",
+      "meaning": "System malfunction",
+      "class": "technical",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "yes",
+      "cascade_note": "Technical or issuer-availability failure: cascading to another acquirer or retrying after a delay is the standard response; still counts toward Visa's 20-in-30-days limit.",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "97",
+      "meaning": "Reserved for national use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "98",
+      "meaning": "Reserved for national use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "99",
+      "meaning": "Reserved for national use",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "1A",
+      "meaning": "Additional customer authentication required (Visa CEMEA/Europe: SCA soft decline)",
+      "class": "soft",
+      "visa_category": 3,
+      "visa_category_scope": "Category 3 only in CEMEA and Europe regions",
+      "retry_allowed_visa": "only after revalidating data (expiry/CVV2/PIN/authentication); counts toward 20 reattempts in 30 days",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "Fix the data first (player re-enters expiry/CVV2 or completes 3-D Secure); cascading unchanged data will fail again.",
+      "gambling_note": "SCA soft decline (EEA/UK): resubmit with 3-D Secure authentication.",
+      "action_en": "SCA soft decline (EEA/UK): resubmit with 3-D Secure authentication.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "5C",
+      "meaning": "Transaction not supported/blocked by issuer (Visa)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "6P",
+      "meaning": "Verification failed: cardholder identification does not match issuer records (Visa)",
+      "class": "soft",
+      "visa_category": 3,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "only after revalidating data (expiry/CVV2/PIN/authentication); counts toward 20 reattempts in 30 days",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "Fix the data first (player re-enters expiry/CVV2 or completes 3-D Secure); cascading unchanged data will fail again.",
+      "gambling_note": "",
+      "action_en": "Ask the player to check and re-enter card details or complete authentication, then resubmit once.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "9G",
+      "meaning": "Blocked by cardholder / contact cardholder (Visa)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "N3",
+      "meaning": "Cash service not available (Visa)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "N4",
+      "meaning": "Cash request exceeds issuer or approved limit (Visa)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "N7",
+      "meaning": "Decline for CVV2 failure (Visa)",
+      "class": "soft",
+      "visa_category": 3,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "only after revalidating data (expiry/CVV2/PIN/authentication); counts toward 20 reattempts in 30 days",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "Fix the data first (player re-enters expiry/CVV2 or completes 3-D Secure); cascading unchanged data will fail again.",
+      "gambling_note": "",
+      "action_en": "Ask the player to check and re-enter card details or complete authentication, then resubmit once.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "R0",
+      "meaning": "Stop payment order (Visa)",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "R1",
+      "meaning": "Revocation of authorisation order (Visa)",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "R3",
+      "meaning": "Revocation of all authorisations order (Visa)",
+      "class": "hard",
+      "visa_category": 1,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "never (any reattempt on the same payment credential is non-compliant and fee-bearing)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Stop. Tell the player the card can't be used and offer another method (open banking, e-wallet, local APM).",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "Z1",
+      "meaning": "Offline declined (chip)",
+      "class": "hard",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "If Mastercard returns MAC 03 (do not try again) or 21 (payment cancellation), any resubmission of the same card, merchant and amount within 30 days is fee-bearing under Transaction Processing Excellence.",
+      "cascade_allowed": "no",
+      "cascade_note": "The same PAN on another acquirer is still a reattempt on the same payment credential; Category 1 and fraud codes must not be resubmitted anywhere.",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "Z3",
+      "meaning": "Unable to go online, offline declined (chip)",
+      "class": "technical",
+      "visa_category": 4,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Retry or cascade automatically after a short delay; if it persists, show a neutral 'try again or use another method' message.",
+      "sources": [
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    },
+    {
+      "code": "Z5",
+      "meaning": "Valid account but amount not supported (Visa)",
+      "class": "soft",
+      "visa_category": 2,
+      "visa_category_scope": null,
+      "retry_allowed_visa": "permitted, up to 20 reattempts in 30 days on the same payment credential (Visa Rules, Apr 2026)",
+      "mastercard_note": "",
+      "cascade_allowed": "conditional",
+      "cascade_note": "At most one controlled reattempt via another route, within scheme limits; must not alter MCC, acquirer/merchant country or other data elements to obtain approval (Visa Rules s.1.7.2.1).",
+      "gambling_note": "",
+      "action_en": "Show a clear reason and offer another method; allow a limited, scheme-compliant reattempt.",
+      "sources": [
+        {
+          "url": "https://www.visa.co.uk/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+          "source_type": "primary",
+          "as_of": "2026-04-18",
+          "doc": "Visa Core Rules and Visa Product and Service Rules, 18 April 2026, s.7.3.6.3 Table 7-2 (p.538-541)"
+        },
+        {
+          "url": "https://developers.tabapay.com/reference/iso-network-codes",
+          "source_type": "vendor",
+          "as_of": "2026-07-07",
+          "doc": "TabaPay, Card Network Response Codes (ISO reason + issuer usage)"
+        }
+      ]
+    }
+  ],
+  "mastercard_mac": [
+    {
+      "code": "01",
+      "meaning": "New account information available",
+      "retry": "Update card details (account updater or ask the player), then retry.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "02",
+      "meaning": "Cannot approve at this time, try again later",
+      "retry": "Retry later, within limits.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "03",
+      "meaning": "Do not try again",
+      "retry": "Never resubmit; fee per resubmission of same card/merchant/amount within 30 days (TPE).",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "04",
+      "meaning": "Token requirements not fulfilled for this token type",
+      "retry": "Fix token data, then retry.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "05",
+      "meaning": "Negotiated value not approved",
+      "retry": "Do not retry with the same value.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "21",
+      "meaning": "Payment cancellation (Mastercard use only)",
+      "retry": "Never resubmit; fee-bearing within 30 days (TPE).",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "22",
+      "meaning": "Merchant does not qualify for product code",
+      "retry": "Do not retry with the same product code.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "24",
+      "meaning": "Retry after 1 hour",
+      "retry": "Insufficient-funds decline (RC 51): retry no earlier than 1 hour.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "25",
+      "meaning": "Retry after 24 hours",
+      "retry": "Retry no earlier than 24 hours.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "26",
+      "meaning": "Retry after 2 days",
+      "retry": "Retry no earlier than 2 days.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "27",
+      "meaning": "Retry after 4 days",
+      "retry": "Retry no earlier than 4 days.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "28",
+      "meaning": "Retry after 6 days",
+      "retry": "Retry no earlier than 6 days.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "29",
+      "meaning": "Retry after 8 days",
+      "retry": "Retry no earlier than 8 days.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "30",
+      "meaning": "Retry after 10 days",
+      "retry": "Retry no earlier than 10 days.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "40",
+      "meaning": "Consumer non-reloadable prepaid card",
+      "retry": "Ask for a different method for future deposits.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    },
+    {
+      "code": "41",
+      "meaning": "Consumer single-use virtual card number",
+      "retry": "Ask for a different method for future deposits.",
+      "source_url": "https://developers.tabapay.com/docs/merchant-advice-code-mac",
+      "source_type": "vendor",
+      "status": "secondary_only"
+    }
+  ]
+}
