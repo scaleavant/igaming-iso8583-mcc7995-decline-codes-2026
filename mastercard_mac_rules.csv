@@ -1,0 +1,17 @@
+code,meaning,retry,status,source_url
+01,New account information available,"Update card details (account updater or ask the player), then retry.",secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+02,"Cannot approve at this time, try again later","Retry later, within limits.",secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+03,Do not try again,Never resubmit; fee per resubmission of same card/merchant/amount within 30 days (TPE).,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+04,Token requirements not fulfilled for this token type,"Fix token data, then retry.",secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+05,Negotiated value not approved,Do not retry with the same value.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+21,Payment cancellation (Mastercard use only),Never resubmit; fee-bearing within 30 days (TPE).,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+22,Merchant does not qualify for product code,Do not retry with the same product code.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+24,Retry after 1 hour,Insufficient-funds decline (RC 51): retry no earlier than 1 hour.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+25,Retry after 24 hours,Retry no earlier than 24 hours.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+26,Retry after 2 days,Retry no earlier than 2 days.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+27,Retry after 4 days,Retry no earlier than 4 days.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+28,Retry after 6 days,Retry no earlier than 6 days.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+29,Retry after 8 days,Retry no earlier than 8 days.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+30,Retry after 10 days,Retry no earlier than 10 days.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+40,Consumer non-reloadable prepaid card,Ask for a different method for future deposits.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
+41,Consumer single-use virtual card number,Ask for a different method for future deposits.,secondary_only,https://developers.tabapay.com/docs/merchant-advice-code-mac
